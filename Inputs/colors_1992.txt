@@ -14,4 +14,4 @@ bright  white   red
 dim     green   yellow
 bright  red     red
 dim     yellow  green
-bright  white   blue
+bright  blue    blue
