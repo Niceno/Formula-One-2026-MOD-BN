@@ -1,7 +1,7 @@
 const PYODIDE_VERSION = "314.0.4";
 const PYODIDE_ROOT = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 const BASE_SNAPSHOT = "F1-2026-MOD-BN.sna";
-const SUPPLIED_SEASONS = new Set(["1985", "1987", "1989", "1991", "1993", "2020"]);
+const SUPPLIED_SEASONS = new Set(["1985", "1987", "1989", "1991", "1992", "1993", "2020"]);
 const INPUT_KINDS = ["teams", "drivers", "sponsors", "races", "colours"];
 
 const form = document.querySelector("#builder-form");
