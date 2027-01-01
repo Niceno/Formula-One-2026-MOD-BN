@@ -1,0 +1,8 @@
+# 1986 Spectrum colours: brightness, primary, secondary
+# Williams, McLaren, Lotus, Ferrari, Ligier, Benetton
+dim     yellow  blue
+bright  white   red
+dim     black   black
+bright  red     red
+bright  blue    blue
+dim     red     green

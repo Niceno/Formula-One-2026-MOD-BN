@@ -1,0 +1,8 @@
+# 1984 Spectrum colours: brightness, primary, secondary
+# McLaren, Ferrari, Lotus, Brabham, Renault, Williams
+bright  white   red
+bright  red     red
+dim     black   black
+dim     blue    blue
+dim     yellow  yellow
+bright  white   green

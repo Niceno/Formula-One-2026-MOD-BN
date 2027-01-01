@@ -1,0 +1,18 @@
+# 1984 Formula One calendar - classified laps
+# Format: RACE (max 8) | CIRCUIT (max 18) | LAPS (1-99)
+Brazil   | Jacarepagua        | 61
+S.Africa | Kyalami            | 75
+Belgium  | Zolder             | 70
+S.Marino | Imola              | 60
+France   | Dijon-Prenois      | 79
+Monaco   | Circuit de Monaco  | 76
+Canada   | Gilles-Villeneuve  | 70
+Detroit  | Detroit Street     | 63
+Dallas   | Fair Park          | 67
+Britain  | Brands Hatch       | 71
+Germany  | Hockenheimring     | 44
+Austria  | Osterreichring     | 51
+Holland  | Zandvoort          | 71
+Italy    | Monza              | 51
+Europe   | Nurburgring        | 67
+Portugal | Estoril            | 70

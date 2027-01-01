@@ -1,0 +1,20 @@
+# Formula One sponsor-name template
+# Lines beginning with # and empty lines are ignored.
+#
+# 13 sponsors, maximum 12 ASCII characters per name.
+#
+# Representative 1984 brands. J.P.S. = John Player Special.
+
+Marlboro
+Shell
+Agip
+Fiat
+J.P.S.
+Elf
+Parmalat
+Santal
+Michelin
+Europcar
+TAG
+Saudia
+Denim
