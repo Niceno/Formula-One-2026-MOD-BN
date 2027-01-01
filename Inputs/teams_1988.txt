@@ -3,12 +3,11 @@
 #
 # 6 teams, maximum 8 ASCII characters per name.
 #
-# The list is based on the final teams standings in 1989
+# The list is based on the final teams standings in 1985
 
 McLaren
-Williams
 Ferrari
 Benetton
-Tyrrell
 Lotus
-
+Arrows
+March

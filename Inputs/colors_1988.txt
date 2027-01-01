@@ -10,8 +10,8 @@
 # black, blue, red, magenta, green, cyan, yellow, white
 
 bright  white   red
-dim     yellow  blue
 bright  red     red
-dim     cyan    green
-dim     blue    yellow
+dim     blue    green
 bright  yellow  yellow
+bright  magenta magenta
+bright  cyan    cyan

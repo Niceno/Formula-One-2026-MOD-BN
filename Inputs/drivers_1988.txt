@@ -5,24 +5,24 @@
 #
 # The list has been created from the final standings in the year 1989
 
-Prost
 Senna
-Patrese
-Mansell
-Boutsen
-Nannini
+Prost
 Berger
-Piquet
-Alesi
-Warwick
-Cheever
-Johansson
+Boutsen
 Alboreto
-Herbert
-Martini
+Piquet
+Capelli
+Warwick
+Mansell
+Nannini
+Patrese
+Cheever
 Gugelmin
+Palmer
 de Cesaris
-Modena
+Nakajima
+Martini
+Dalmas
 
 # Customizable drivers
 Munday
