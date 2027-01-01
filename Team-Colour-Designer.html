@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Colour Designer · Formula One 2026 MOD-BN</title>
+<link rel="stylesheet" href="Team-Colour-Designer.css?v=4">
+<script defer src="Team-Colour-Designer.js?v=4"></script>
+</head>
+<body data-scale="2">
+<header><div class="wrap bar"><strong><i></i> FORMULA ONE <em>2026 MOD-BN</em></strong><a href="Index.html">Season Builder ↗</a></div></header>
+<main class="wrap">
+<div class="bar title"><h1>Team Colour <span>Designer</span></h1>
+<div class="tools"><button id="load">Import files</button><input id="files" hidden type="file" multiple accept=".txt">
+<label>Year <input id="year" type="text" inputmode="numeric" maxlength="4" value="1991"></label>
+<button id="save">Save colours ↓</button></div></div>
+<p id="progress" hidden role="status">Loading car graphics…</p>
+<div id="source" hidden>Automatic loading failed. Open your <b>F1-2026-MOD-BN.sna</b> to display the original cars. The file stays on this device.
+<button id="browse">Open snapshot</button><input type="file" id="snapshot" hidden accept=".sna"></div>
+<div role="status" id="message"></div>
+<div class="bar"><h2><b>01</b> Select a team</h2><div class="tools">
+<label>Scale <select id="scale" aria-label="Bitmap scale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label>
+<button id="grid" aria-pressed="false">Grid preview</button><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div></div>
+<div id="teams"></div>
+<div id="track" hidden></div>
+<div id="warning"></div>
+<div class="bar"><h2><b>02</b> Choose colours for <span id="target"></span></h2>
+<div class="tools" id="filter"><button data-mode="all" aria-pressed="true">All 105</button><button data-mode="dim">Dim</button><button data-mode="bright">Bright</button></div></div>
+<p>Rows set the primary paint. The secondary colour appears above each column or below each car. It is always dim. Select a car to apply both.</p>
+<div id="floating" hidden>
+<button id="prev" aria-label="Previous team">‹</button><canvas id="mini"></canvas>
+<code id="current"></code><button id="next" aria-label="Next team">›</button>
+</div>
+<div id="palette"></div>
+<details><summary>Files and colour rules</summary>
+<p>Start with the 1991 example or import colors_YYYY.txt and optionally teams_YYYY.txt together or separately. Short files replace the first slots only. Reset restores the last imported setup or the starting example. Edited names are labels only.</p>
+<p>Save colours writes six lines in team order. Put the file in Inputs or choose it under Custom files in Season Builder. White is allowed only as bright primary paint. The number colour follows the primary colour.</p>
+<p>The palette shows the selected team's first car. Grid preview uses the overhead cars and original boxed numbers in team order. Each box uses the primary paint and its automatic number colour. When opened locally, the designer reads the public MOD-BN snapshot from GitHub and caches its graphics in this browser. No files are uploaded or overwritten.</p></details>
+<footer>ZX SPECTRUM 48K &nbsp; / &nbsp; FORMULA ONE &nbsp; · &nbsp; MOD-BN</footer>
+</main></body></html>

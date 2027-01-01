@@ -1,5 +1,11 @@
+"use strict";
 const PYODIDE_VERSION = "314.0.4";
 const PYODIDE_ROOT = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+// A file: page can run a classic script but cannot fetch its sibling files.
+const LOCAL_PAGE = location.protocol === "file:";
+const PROJECT_ROOT = LOCAL_PAGE
+  ? "https://raw.githubusercontent.com/Niceno/Formula-One-2026-MOD-BN/main/"
+  : new URL(".", document.baseURI).href;
 const BASE_SNAPSHOT = "F1-2026-MOD-BN.sna";
 const SUPPLIED_SEASONS = new Set(["1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "2020"]);
 const INPUT_KINDS = ["teams", "drivers", "sponsors", "races", "colours"];
@@ -55,7 +61,10 @@ function updateSeasonFields() {
 }
 
 async function fetchRequired(url, kind = "text") {
-  const response = await fetch(url);
+  const response = await fetch(new URL(url, PROJECT_ROOT), {
+    signal: AbortSignal.timeout(45000),
+    referrerPolicy: "no-referrer",
+  });
   if (!response.ok) {
     throw new Error(`Could not load ${url} (HTTP ${response.status}).`);
   }
@@ -63,6 +72,9 @@ async function fetchRequired(url, kind = "text") {
 }
 
 async function initialiseEngine() {
+  const stalled = setTimeout(() => {
+    setStatus("Still loading. Check your internet connection and access to jsDelivr and GitHub.");
+  }, 20000);
   try {
     setStatus("Loading the Python engine…");
     const [{ loadPyodide }, tweakSource, snapshot] = await Promise.all([
@@ -93,7 +105,9 @@ spec.loader.exec_module(tweak_f1)
     setStatus("Ready — choose your options and create the snapshot.", "ready");
   } catch (error) {
     console.error(error);
-    setStatus(`The builder could not start: ${error.message}`, "error");
+    setStatus(`Could not start. Check your connection and reload. ${error.message}`, "error");
+  } finally {
+    clearTimeout(stalled);
   }
 }
 
@@ -252,6 +266,12 @@ str(output_path)
   }
 }
 
+if (LOCAL_PAGE) {
+  const note = document.createElement("p");
+  note.className = "section-copy";
+  note.textContent = "Local preview uses the published GitHub presets. Choose Custom files to use your own edits.";
+  preset.closest("label").after(note);
+}
 preset.addEventListener("change", updateSeasonFields);
 form.addEventListener("submit", buildSnapshot);
 updateSeasonFields();
