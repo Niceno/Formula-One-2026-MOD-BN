@@ -16,6 +16,11 @@ const customInputs = document.querySelector("#custom-inputs");
 const yearInput = document.querySelector("#year");
 const suffixInput = document.querySelector("#suffix");
 const buildButton = document.querySelector("#build-button");
+const playButton = document.querySelector("#play-button");
+const player = document.querySelector("#player");
+const screenHost = document.querySelector("#screen");
+const fullGame = document.querySelector("#full-game");
+const playerState = document.querySelector("#player-state");
 const status = document.querySelector("#status");
 const statusText = document.querySelector("#status-text");
 
@@ -102,6 +107,7 @@ spec.loader.exec_module(tweak_f1)
 
     engineReady = true;
     buildButton.disabled = false;
+    playButton.disabled = LOCAL_PAGE;
     setStatus("Ready — choose your options and create the snapshot.", "ready");
   } catch (error) {
     console.error(error);
@@ -170,18 +176,82 @@ function hasCustomSelection(paths, config) {
   );
 }
 
+// Use one player frame per session so exit also releases keyboard and sound.
+function playSeason(filename, bytes) {
+  const frame = document.createElement("iframe");
+  frame.title = "Formula One · ZX Spectrum 48K";
+  frame.allow = "autoplay; fullscreen";
+
+  const zoom = Math.min(innerWidth, innerHeight * 1.33) >= 680 ? 2 : 1;
+  frame.width = 320 * zoom;
+  frame.height = 240 * zoom;
+  frame.style.border = "0";
+  frame.style.maxWidth = "100%";
+  const end = document.querySelector("#close-game");
+  const label = document.querySelector("#playing");
+  label.textContent = filename.replace(/\.sna$/i, "");
+  playerState.textContent = "Starting JSSpeccy…";
+  fullGame.disabled = true;
+  let timer;
+  function failed() {
+    clearTimeout(timer);
+    playerState.textContent = "Could not start JSSpeccy. Return to retry or download.";
+    frame.remove();
+    fullGame.disabled = true;
+  }
+  player.oncancel = event => event.preventDefault();
+  end.onclick = () => player.close();
+  player.onclose = () => {
+    clearTimeout(timer);
+    frame.remove();
+    fullGame.onclick = null;
+    player.onclose = null;
+    playButton.focus();
+  };
+  frame.onload = () => {
+    if (!player.open || !frame.isConnected) return;
+    try {
+      const win = frame.contentWindow;
+      const emu = win.launchSeason(bytes, zoom, failed);
+      fullGame.onclick = async () => {
+        try {
+          await frame.requestFullscreen();
+          win.document.querySelector("#emu > div").focus();
+        } catch {
+          playerState.textContent = "Full screen unavailable. Click the game to continue.";
+        }
+      };
+      emu.onReady(() => {
+        if (!frame.isConnected) return;
+        clearTimeout(timer);
+        fullGame.disabled = !document.fullscreenEnabled;
+        playerState.textContent = "Click the screen to focus the keyboard.";
+        win.focus();
+      });
+    } catch (error) {
+      console.error(error);
+      failed();
+    }
+  };
+  timer = setTimeout(failed, 30000);
+  frame.src = "Spectrum-Player.html";
+  player.showModal();
+  screenHost.replaceChildren(frame);
+}
+
 async function buildSnapshot(event) {
   event.preventDefault();
-  if (!engineReady) {
+  if (!engineReady || buildButton.disabled || player.open) {
     return;
   }
 
-  buildButton.disabled = true;
+  const play = event.submitter === playButton && !LOCAL_PAGE;
+  buildButton.disabled = playButton.disabled = true;
   setStatus("Preparing the season files…");
 
   try {
     const selected = preset.value;
-    const suffix = safeSuffix(suffixInput.value);
+    const suffix = play ? "Preview" : safeSuffix(suffixInput.value);
     const paths = await prepareInputs(selected);
     const year = SUPPLIED_SEASONS.has(selected)
       ? Number(selected)
@@ -251,6 +321,11 @@ str(output_path)
     outputPathProxy.destroy?.();
     const output = pyodide.FS.readFile(outputPath);
     const filename = outputPath.split("/").pop();
+    if (play) {
+      playSeason("Formula One · " + (year || "Base season"), output);
+      setStatus("Ready to play or download another season.", "ready");
+      return;
+    }
     downloadSnapshot(filename, output);
     setStatus(`Created ${filename}. Your download should begin now.`, "success");
   } catch (error) {
@@ -263,10 +338,13 @@ str(output_path)
     setStatus(`Could not create the snapshot: ${message}`, "error");
   } finally {
     buildButton.disabled = !engineReady;
+    playButton.disabled = LOCAL_PAGE || !engineReady;
   }
 }
 
 if (LOCAL_PAGE) {
+  playButton.hidden = true;
+  document.querySelector("#local-play").hidden = false;
   const note = document.createElement("p");
   note.className = "section-copy";
   note.textContent = "Local preview uses the published GitHub presets. Choose Custom files to use your own edits.";

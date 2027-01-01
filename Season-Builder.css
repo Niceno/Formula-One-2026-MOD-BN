@@ -582,3 +582,23 @@ footer p {
     transition: none !important;
   }
 }
+
+/* Only the chosen action runs. The player is mounted on demand. */
+.season-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.season-actions .build-button {margin:0;gap:16px;flex:1 1 270px;min-height:64px}
+#play-button {background:var(--green)}
+#play-button[hidden] {display:none}
+#local-play a,#player a {color:var(--cyan)}
+#player {margin:auto;padding:16px;color:var(--ink);background:var(--panel);
+  border:1px solid var(--panel-edge);border-radius:16px;max-width:98vw;max-height:96vh}
+#player::backdrop {background:rgba(2,7,17,.92)}
+.player-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;padding:6px 0 12px}
+#playing {overflow-wrap:anywhere;max-width:420px;color:var(--green)}
+#player button {background:#193149;border:1px solid #41627e;color:var(--ink);
+  padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+#player button:hover {border-color:var(--cyan)}
+#player small {display:block;color:var(--muted);margin:5px 0}
+#screen {background:black;min-height:100px;margin-bottom:8px;display:grid;place-items:center}
+#screen canvas {image-rendering:pixelated}
+#screen>div:fullscreen {display:grid;place-items:center;background:black}

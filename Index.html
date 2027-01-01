@@ -8,8 +8,8 @@
       content="Build a customised Formula One 2026 MOD-BN ZX Spectrum snapshot in your browser."
     >
     <title>Formula One 2026 MOD-BN — Season Builder</title>
-    <link rel="stylesheet" href="Season-Builder.css?v=2">
-    <script defer src="Season-Builder.js?v=local1" onerror="document.addEventListener('DOMContentLoaded',()=>{document.getElementById('status-text').textContent='Could not load Season-Builder.js. Extract the full project folder first.'})"></script>
+    <link rel="stylesheet" href="Season-Builder.css?v=play1">
+    <script defer src="Season-Builder.js?v=play1" onerror="document.addEventListener('DOMContentLoaded',()=>{document.getElementById('status-text').textContent='Could not load Season-Builder.js. Extract the full project folder first.'})"></script>
   </head>
   <body>
     <header class="hero">
@@ -22,7 +22,7 @@
           <h1>Formula One<br><span>Season Builder</span></h1>
           <p class="hero__intro">
             Choose a supplied season or provide your own data. The builder creates
-            a ready-to-play ZX Spectrum snapshot directly in your browser.
+            a ZX Spectrum snapshot you can download or play in your browser.
           </p>
           <div class="privacy-note">
             <span class="privacy-note__light" aria-hidden="true"></span>
@@ -141,7 +141,7 @@
         <section class="panel" aria-labelledby="output-heading">
           <div class="panel__number" aria-hidden="true">03</div>
           <div class="panel__content">
-            <h2 id="output-heading">Create the snapshot</h2>
+            <h2 id="output-heading">Download or play</h2>
             <label class="field" for="suffix">
               <span>Output-name suffix (click the green text to edit it)</span>
               <div class="filename-field">
@@ -151,10 +151,20 @@
               </div>
             </label>
 
-            <button id="build-button" class="build-button" type="submit" disabled>
-              <span>Create and download snapshot</span>
-              <span class="build-button__arrow" aria-hidden="true">→</span>
-            </button>
+            <div class="season-actions">
+              <button id="build-button" class="build-button" type="submit" disabled>
+                <span>Create and download snapshot</span>
+                <span class="build-button__arrow" aria-hidden="true">↓</span>
+              </button>
+              <button id="play-button" class="build-button" type="submit" disabled>
+                <span>Play online</span>
+                <span aria-hidden="true">▶︎</span>
+              </button>
+            </div>
+            <p id="local-play" hidden>
+              To play in your browser, open the
+              <a href="https://niceno.github.io/Formula-One-2026-MOD-BN/Index.html">online Season Builder</a>.
+            </p>
 
             <div id="status" class="status" role="status" aria-live="polite">
               <span class="status__dot" aria-hidden="true"></span>
@@ -163,6 +173,23 @@
           </div>
         </section>
       </form>
+
+      <dialog id="player" aria-labelledby="playing">
+        <div class="player-bar">
+          <strong id="playing">Formula One</strong>
+          <button type="button" id="close-game">End game &amp; return</button>
+        </div>
+        <div id="screen"></div>
+        <div class="player-bar">
+          <span id="player-state" role="status">Starting…</span>
+          <button type="button" id="full-game" disabled>Full screen</button>
+        </div>
+        <small>Closing ends this session. Your season settings stay here.</small>
+        <small><a href="https://github.com/Niceno/Formula-One-2026-MOD-BN/blob/main/Controls.md" target="_blank" rel="noopener">Game controls</a>
+          · <a href="https://github.com/gasman/jsspeccy3" target="_blank" rel="noopener">JSSpeccy 3.2</a>
+          · <a href="jsspeccy/COPYING.txt" target="_blank" rel="noopener">GPLv3</a>
+          · <a href="jsspeccy/jsspeccy-3.2-source.zip" download>Emulator source</a></small>
+      </dialog>
 
       <aside class="help-card">
         <div>
