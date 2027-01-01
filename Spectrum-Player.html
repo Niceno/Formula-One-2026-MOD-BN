@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Formula One · ZX Spectrum</title>
+<style>
+  body {margin:0;background:#000;overflow:hidden}
+  canvas {image-rendering:pixelated}
+  #emu > div:not(:fullscreen) {max-width:100vw}
+  #emu > div:not(:fullscreen) canvas {max-width:100vw;max-height:75vw}
+  #emu {display:grid;place-items:center;height:100vh}
+  #emu > div {width:min(100vw,133.333vh)!important}
+  #emu canvas {width:100%!important;height:auto!important;image-rendering:pixelated}
+</style>
+<div id="emu"></div>
+<script src="JSSpeccy/jsspeccy.js"></script>
+<script>
+"use strict";
+function launchSeason(bytes, zoom, failed) {
+  if (bytes.length !== 49179) throw new Error("Expected a 48K SNA");
+  // JSSpeccy 3.2 detects the format by suffix. The fragment stays in the
+  // browser, and removing this frame releases its temporary object URL.
+  const url = URL.createObjectURL(new Blob([bytes]));
+  window.addEventListener("unhandledrejection", failed, {once:true});
+  return JSSpeccy(document.getElementById("emu"), {
+    machine:48, zoom, sandbox:true, uiEnabled:false,
+    openUrl:url+"#season.sna", autoStart:true
+  });
+}
+</script>
+</html>
